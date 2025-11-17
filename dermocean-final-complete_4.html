@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#d4a5a5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>DERMOCÉAN | Professional Skincare Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Tajawal:wght@300;400;500;700;800&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(212, 165, 165, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        :root {
+            --primary-rose: #d4a5a5;
+            --secondary-lavender: #c8b8d8;
+            --soft-pink: #e8d8e8;
+            --cream: #f8f5f2;
+            --dark-text: #3a3a3a;
+            --medium-text: #666;
+            --light-text: #999;
+            --border: #e5d5d5;
+            --white: #ffffff;
+            /* Compatibility aliases */
+            --rose-gold: #d4a5a5;
+            --dusty-rose: #d4a5a5;
+            --mauve: #c8b8d8;
+            --charcoal: #3a3a3a;
+            --dark: #3a3a3a;
+            --slate: #666;
+        }
+
+        body {
+            font-family: 'Lato', 'Tajawal', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background: var(--white);
+            text-rendering: optimizeLegibility;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cinzel', 'Almarai', serif;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        /* Arabic specific styling */
+        [dir="rtl"] body {
+            font-family: 'Tajawal', 'Lato', sans-serif;
+            letter-spacing: normal;
+        }
+
+        [dir="rtl"] h1,
+        [dir="rtl"] h2,
+        [dir="rtl"] h3,
+        [dir="rtl"] h4,
+        [dir="rtl"] h5 {
+            font-family: 'Almarai', 'Tajawal', sans-serif;
+            font-weight: 700;
+            letter-spacing: normal;
+        }
+
+        [dir="rtl"] .logo {
+            letter-spacing: 0.15rem;
+        }
+
+        [dir="rtl"] .nav-links a {
+            letter-spacing: normal;
+        }
+
+        [dir="rtl"] .btn {
+            letter-spacing: normal;
+        }
+
+        [dir="rtl"] .mobile-menu-sidebar {
+            right: auto;
+            left: -100%;
+        }
+
+        [dir="rtl"] .mobile-menu-sidebar.open {
+            right: auto;
+            left: 0;
+        }
+
+        /* Loading */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transform: translateX(400px);
+            transition: transform 0.4s;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.25rem;
+            color: var(--dark-text);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            padding: 0.5rem 0.3rem;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        /* Mega Menu Dropdown */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 2.5rem;
+            min-width: 900px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+            z-index: 1001;
+            border-top: 3px solid var(--rose-gold);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .nav-links li:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0.5rem;
+        }
+
+        .mega-menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .mega-menu-section h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--rose-gold);
+        }
+
+        .mega-menu-section ul {
+            list-style: none;
+        }
+
+        .mega-menu-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .mega-menu-section ul a {
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: block;
+            padding: 0.4rem 0;
+        }
+
+        .mega-menu-section ul a:hover {
+            color: var(--rose-gold);
+            padding-left: 0.8rem;
+        }
+
+        .mega-divider {
+            margin: 1.2rem 0;
+            border: none;
+            border-top: 1px solid var(--border);
+        }
+
+        .concern-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .concern-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .concern-item:hover {
+            background: linear-gradient(135deg, #f5f0ed 0%, #e8e0dd 100%);
+            border-color: var(--rose-gold);
+        }
+
+        .concern-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--rose-gold);
+            flex-shrink: 0;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--charcoal);
+            padding: 0.5rem;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(245, 240, 237, 0.95) 0%, rgba(232, 224, 221, 0.95) 100%),
+                        url('img1/istockphoto-2165317742-612x612.jpg') center/cover no-repeat;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--slate);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            min-height: 48px;
+            min-width: 140px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(184,125,106,0.4);
+        }
+
+        /* Products Page */
+        .products-page {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            margin: 1.5rem auto;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            background: white;
+            border: 2px solid var(--border);
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            border-radius: 8px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transform: translateY(-8px);
+        }
+
+        .product-image {
+            position: relative;
+            height: 350px;
+            background: var(--cream);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s;
+            max-width: 100%;
+            display: block;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(42,42,42,0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .overlay-btn {
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: var(--rose-gold);
+            border: 2px solid var(--rose-gold);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 8px;
+            min-height: 44px;
+            min-width: 140px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .overlay-btn:hover {
+            background: var(--rose-gold);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .product-subtitle {
+            font-size: 0.85rem;
+            color: var(--slate);
+            font-style: italic;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--charcoal);
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 3rem;
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .product-detail-image {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-detail-image img {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .product-detail-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-info .subtitle {
+            color: var(--slate);
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-info .description {
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        .product-tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--slate);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--rose-gold);
+            border-bottom-color: var(--rose-gold);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--rose-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Progress Ring for Scroll */
+        .scroll-progress {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            z-index: 999;
+        }
+
+        .scroll-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .scroll-progress-circle {
+            fill: none;
+            stroke: var(--rose-gold);
+            stroke-width: 3;
+            stroke-dasharray: 157;
+            stroke-dashoffset: 157;
+            transition: stroke-dashoffset 0.1s;
+        }
+
+        /* Live Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 998;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-widget:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .chat-widget svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            bottom: 180px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 998;
+        }
+
+        .quick-action-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .quick-action-btn:hover {
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Product Compare Feature */
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid var(--rose-gold);
+            padding: 1rem 2rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 997;
+        }
+
+        .compare-bar.active {
+            display: flex;
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-overlay.active {
+            display: flex;
+        }
+
+        .search-overlay-content {
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .search-overlay input {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            font-size: 2rem;
+            border: none;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* Announcement Banner */
+        .announcement-banner {
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .announcement-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 0.5rem;
+        }
+
+        /* Mobile Menu Sidebar */
+        .mobile-menu-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transition: right 0.4s;
+            overflow-y: auto;
+        }
+
+        .mobile-menu-sidebar.open {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, #b87d6a 0%, #8b7e8b 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-menu-items {
+            padding: 1.5rem;
+        }
+
+        .mobile-menu-items a {
+            display: block;
+            padding: 1.2rem 1.5rem;
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            touch-action: manipulation;
+        }
+
+        .mobile-menu-items a:hover,
+        .mobile-menu-items a:active {
+            background: var(--cream);
+            padding-left: 2rem;
+            color: var(--rose-gold);
+        }
+
+        .mobile-menu-close {
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9998;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mega-menu {
+                display: none !important;
+            }
+
+            .mobile-menu {
+                display: flex !important;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+                line-height: 1.6;
+            }
+
+            .btn {
+                padding: 1rem 2.5rem;
+                font-size: 0.85rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.8rem;
+            }
+
+            .product-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modal-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .product-tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+
+            .filter-btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 1rem 1.2rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                letter-spacing: 0.15rem;
+            }
+
+            .hero {
+                padding: 3.5rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.25;
+                margin-bottom: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                line-height: 1.7;
+                margin-bottom: 2rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 0.8rem;
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .products-page {
+                padding: 2.5rem 1.2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .product-card {
+                border-radius: 12px;
+            }
+
+            .filter-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+                flex: 1 1 auto;
+                min-width: 120px;
+            }
+
+            .filters {
+                gap: 0.8rem;
+                padding: 0 0.5rem;
+            }
+
+            .mobile-menu-sidebar {
+                width: 85%;
+                max-width: 320px;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto !important;
+                display: block;
+            }
+        }
+
+        /* Extra small devices (phones in portrait, less than 480px) */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.3rem;
+                letter-spacing: 0.1rem;
+            }
+
+            .hero {
+                padding: 2.5rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .btn {
+                padding: 0.85rem 1.5rem;
+                font-size: 0.75rem;
+                letter-spacing: 0.5px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .product-image {
+                height: 260px;
+            }
+
+            .product-image img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: contain !important;
+                display: block !important;
+            }
+
+            .mobile-menu-sidebar {
+                width: 90%;
+            }
+
+            .mobile-menu-items a {
+                padding: 1rem 1.2rem;
+                font-size: 1rem;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            .top-bar {
+                font-size: 0.75rem;
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar" data-i18n="topBar">
+        ✦ FREE CONSULTATION | PROFESSIONAL SKINCARE EXCELLENCE
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo" onclick="showPage('home')">DERMOCÉAN</a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showPage('home')" data-i18n="home">HOME</a></li>
+                <li>
+                    <a href="#products" onclick="showPage('products')" data-i18n="products">PRODUCTS</a>
+                    <!-- Mega Menu -->
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid">
+                            <!-- Column 1 -->
+                            <div class="mega-menu-section">
+                                <h4 data-i18n="byCategory">BY CATEGORY</h4>
+                                <ul>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('peeling'); event.stopPropagation();" data-i18n="peelingSystems">Peeling Systems</a></li>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('masks'); event.stopPropagation();" data-i18n="masksTreatments">Masks & Treatments</a></li>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('suncare'); event.stopPropagation();" data-i18n="sunProtection">Sun Protection</a></li>
+                                </ul>
+                                <hr class="mega-divider">
+                                <h4 data-i18n="collections">COLLECTIONS</h4>
+                                <ul>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('professional'); event.stopPropagation();" data-i18n="professionalLine">Professional Line</a></li>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('luxury'); event.stopPropagation();" data-i18n="signatureCollection">Signature Collection</a></li>
+                                    <li><a href="#" onclick="showPage('products'); filterProducts('new'); event.stopPropagation();" data-i18n="newArrivals">New Arrivals</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Column 2 -->
+                            <div class="mega-menu-section">
+                                <h4 data-i18n="bySkinType">BY SKIN TYPE</h4>
+                                <div class="concern-grid">
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('sensitive'); event.stopPropagation();">
+                                        <div class="concern-icon">S</div>
+                                        <span data-i18n="sensitiveSkin">Sensitive Skin</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">N</div>
+                                        <span data-i18n="normalSkin">Normal Skin</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">D</div>
+                                        <span data-i18n="drySkin">Dry Skin</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">O</div>
+                                        <span data-i18n="oilySkin">Oily Skin</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">C</div>
+                                        <span data-i18n="combinationSkin">Combination Skin</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 3 -->
+                            <div class="mega-menu-section">
+                                <h4 data-i18n="byConcern">BY CONCERN</h4>
+                                <div class="concern-grid">
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">A</div>
+                                        <span data-i18n="antiAging">Anti-Aging</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">H</div>
+                                        <span data-i18n="hydration">Hydration</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('all'); event.stopPropagation();">
+                                        <div class="concern-icon">B</div>
+                                        <span data-i18n="brightening">Brightening</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('peeling'); event.stopPropagation();">
+                                        <div class="concern-icon">E</div>
+                                        <span data-i18n="exfoliation">Exfoliation</span>
+                                    </div>
+                                    <div class="concern-item" onclick="showPage('products'); filterProducts('suncare'); event.stopPropagation();">
+                                        <div class="concern-icon">P</div>
+                                        <span data-i18n="sunProtection">Sun Protection</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#about" onclick="showPage('about')" data-i18n="about">ABOUT</a></li>
+                <li><a href="#contact" onclick="showPage('contact')" data-i18n="contact">CONTACT</a></li>
+                <li style="position: relative;">
+                    <a href="#" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span id="current-lang">EN</span>
+                    </a>
+                    <div class="mega-menu" style="min-width: 200px; padding: 1rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                            <a href="#" onclick="changeLanguage('en'); event.preventDefault();" style="padding: 0.8rem; border: 1px solid var(--border); border-radius: 5px; text-align: center; transition: all 0.3s; font-weight: 600;">
+                                EN | English
+                            </a>
+                            <a href="#" onclick="changeLanguage('ar'); event.preventDefault();" style="padding: 0.8rem; border: 1px solid var(--border); border-radius: 5px; text-align: center; transition: all 0.3s; font-weight: 600;">
+                                AR | العربية
+                            </a>
+                            <a href="#" onclick="changeLanguage('fr'); event.preventDefault();" style="padding: 0.8rem; border: 1px solid var(--border); border-radius: 5px; text-align: center; transition: all 0.3s; font-weight: 600;">
+                                FR | Français
+                            </a>
+                            <a href="#" onclick="changeLanguage('tr'); event.preventDefault();" style="padding: 0.8rem; border: 1px solid var(--border); border-radius: 5px; text-align: center; transition: all 0.3s; font-weight: 600;">
+                                TR | Türkçe
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="mobile-menu" onclick="toggleMobileMenu()">☰</div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Menu Sidebar -->
+    <div class="mobile-menu-sidebar" id="mobile-menu-sidebar">
+        <div class="mobile-menu-header">
+            <h3>MENU</h3>
+            <div class="mobile-menu-close" onclick="closeMobileMenu()">×</div>
+        </div>
+        <div class="mobile-menu-items">
+            <a href="#" onclick="showPage('home'); closeMobileMenu();" data-i18n="home">HOME</a>
+            <a href="#" onclick="showPage('products'); closeMobileMenu();" data-i18n="products">PRODUCTS</a>
+            <a href="#" onclick="showPage('about'); closeMobileMenu();" data-i18n="about">ABOUT</a>
+            <a href="#" onclick="showPage('contact'); closeMobileMenu();" data-i18n="contact">CONTACT</a>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    <span data-i18n="heroTitle1">PROFESSIONAL</span><br>
+                    <span class="highlight" data-i18n="heroTitle2">SKINCARE</span><br>
+                    <span data-i18n="heroTitle3">EXCELLENCE</span>
+                </h1>
+                <p data-i18n="heroSubtitle">
+                    Pure Nature, Proven Results. Professional skincare excellence.
+                </p>
+                <a href="#products" class="btn btn-primary" onclick="showPage('products')" data-i18n="exploreProducts">EXPLORE PRODUCTS</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section style="padding: 4rem 2rem; background: white;">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center;">
+                    <div style="padding: 2rem;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 0 0 0 20 10 10 0 0 0 0-20z"/>
+                                <path d="M12 6v6l4 2"/>
+                                <path d="M2 12h4M18 12h4M12 2v4M12 18v4"/>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; font-size: 1.3rem;" data-i18n="naturalTitle">100% Natural</h3>
+                        <p style="color: var(--slate);" data-i18n="naturalDesc">Pure natural ingredients from sustainable sources</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; font-size: 1.3rem;" data-i18n="scientificTitle">Scientifically Proven</h3>
+                        <p style="color: var(--slate);" data-i18n="scientificDesc">Backed by clinical research and testing</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; font-size: 1.3rem;" data-i18n="professionalTitle">Professional Grade</h3>
+                        <p style="color: var(--slate);" data-i18n="professionalDesc">Trusted by dermatologists worldwide</p>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            </svg>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; font-size: 1.3rem;" data-i18n="resultsTitle">Visible Results</h3>
+                        <p style="color: var(--slate);" data-i18n="resultsDesc">See the difference in your skin</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beauty from Nature Section -->
+        <section style="padding: 4rem 2rem; background: #fafafa;">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;" data-i18n="beautyFromNatureTitle">Beauty from Nature</h2>
+                    <div style="width: 80px; height: 3px; background: linear-gradient(135deg, #b87d6a 0%, #d4a59a 100%); margin: 0 auto;"></div>
+                    <p style="margin-top: 1.5rem; font-size: 1.1rem; color: var(--slate);" data-i18n="beautyFromNatureSubtitle">Harnessing the power of natural ingredients for your skin's health</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; align-items: center;">
+                    <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <img src="img1/istockphoto-1309405105-612x612.jpg" alt="Natural Skincare" loading="eager" style="width: 100%; height: 400px; object-fit: cover; display: block; max-width: 100%;">
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--charcoal);" data-i18n="pureEffectiveTitle">Pure & Effective</h3>
+                        <p style="line-height: 1.8; color: var(--slate); margin-bottom: 1.5rem;" data-i18n="pureEffectiveText1">
+                            Our formulations combine the finest natural ingredients with advanced scientific research.
+                            Every product is carefully crafted to deliver visible results while being gentle on your skin.
+                        </p>
+                        <p style="line-height: 1.8; color: var(--slate);" data-i18n="pureEffectiveText2">
+                            Experience the perfect harmony of nature and science with DERMOCÉAN's professional-grade skincare solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; align-items: center; margin-top: 4rem;">
+                    <div style="padding: 2rem; order: 2;">
+                        <h3 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--charcoal);" data-i18n="professionalCareTitle">Professional Care</h3>
+                        <p style="line-height: 1.8; color: var(--slate); margin-bottom: 1.5rem;" data-i18n="professionalCareText1">
+                            Trusted by dermatologists and skincare professionals worldwide, DERMOCÉAN delivers
+                            clinical-grade results you can see and feel.
+                        </p>
+                        <p style="line-height: 1.8; color: var(--slate);" data-i18n="professionalCareText2">
+                            From deep exfoliation to intensive hydration, our comprehensive range addresses all your skincare needs.
+                        </p>
+                    </div>
+                    <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); order: 1;">
+                        <img src="img1/istockphoto-1927028123-612x612.jpg" alt="Professional Skincare" loading="eager" style="width: 100%; height: 400px; object-fit: cover; display: block; max-width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="padding: 4rem 2rem; background: linear-gradient(135deg, #f5f0ed 0%, #e8e0dd 100%); text-align: center;">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;" data-i18n="joinCommunity">Join Our Community</h2>
+                <p style="font-size: 1.1rem; color: var(--slate); margin-bottom: 2rem;" data-i18n="newsletterDesc">
+                    Subscribe to receive exclusive offers, skincare tips, and product updates
+                </p>
+                <div style="display: flex; gap: 1rem; max-width: 600px; margin: 0 auto; flex-wrap: wrap; justify-content: center;">
+                    <input type="email" id="newsletter-email" data-i18n-placeholder="emailPlaceholder" placeholder="Enter your email" style="flex: 1; min-width: 250px; padding: 1rem 1.5rem; border: 2px solid var(--border); border-radius: 5px; font-size: 0.95rem;">
+                    <button class="btn btn-primary" onclick="subscribe()" style="white-space: nowrap;" data-i18n="subscribe">SUBSCRIBE</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page" style="display: none;">
+        <div style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+            <div class="page-header">
+                <h1 data-i18n="aboutTitle">ABOUT DERMOCÉAN</h1>
+                <div class="divider"></div>
+            </div>
+
+            <div style="line-height: 1.9; font-size: 1.1rem; color: var(--charcoal);">
+                <p style="margin-bottom: 2rem;" data-i18n="aboutIntro">
+                    DERMOCÉAN is a professional skincare brand dedicated to delivering
+                    exceptional results through the perfect fusion of nature and science.
+                    Our formulations harness the power of natural marine and botanical
+                    ingredients, backed by rigorous clinical research.
+                </p>
+
+                <h2 style="font-size: 2rem; margin: 3rem 0 1.5rem;" data-i18n="philosophyTitle">Our Philosophy</h2>
+                <p style="margin-bottom: 2rem;" data-i18n="philosophyText">
+                    We believe that effective skincare doesn't require harsh chemicals
+                    or synthetic ingredients. By utilizing the purest natural actives
+                    combined with cutting-edge dermatological science, we create products
+                    that deliver professional-grade results while being gentle on the skin.
+                </p>
+
+                <h2 style="font-size: 2rem; margin: 3rem 0 1.5rem;" data-i18n="commitmentTitle">Our Commitment</h2>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--rose-gold); font-size: 1.5rem;">✓</span>
+                        <span data-i18n="commitment1">100% Natural Active Ingredients</span>
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--rose-gold); font-size: 1.5rem;">✓</span>
+                        <span data-i18n="commitment2">Clinically Tested and Proven</span>
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--rose-gold); font-size: 1.5rem;">✓</span>
+                        <span data-i18n="commitment3">Dermatologist Recommended</span>
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--rose-gold); font-size: 1.5rem;">✓</span>
+                        <span data-i18n="commitment4">Sustainable and Ethical Sourcing</span>
+                    </li>
+                    <li style="padding: 1rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: var(--rose-gold); font-size: 1.5rem;">✓</span>
+                        <span data-i18n="commitment5">Cruelty-Free and Environmentally Conscious</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page" style="display: none;">
+        <div style="padding: 4rem 2rem; max-width: 1000px; margin: 0 auto;">
+            <div class="page-header">
+                <h1 data-i18n="contactTitle">CONTACT US</h1>
+                <div class="divider"></div>
+                <p data-i18n="contactSubtitle">We're here to help with any questions about our products</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin: 3rem 0;">
+                <div style="text-align: center; padding: 2rem; background: var(--cream); border-radius: 10px;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;" data-i18n="email">EMAIL</h3>
+                    <p style="color: var(--slate);">info@dermocean.com</p>
+                </div>
+                <div style="text-align: center; padding: 2rem; background: var(--cream); border-radius: 10px;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1565c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;" data-i18n="phone">PHONE</h3>
+                    <p style="color: var(--slate);">+90 552 123 45 67</p>
+                </div>
+                <div style="text-align: center; padding: 2rem; background: var(--cream); border-radius: 10px;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c2185b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;" data-i18n="location">LOCATION</h3>
+                    <p style="color: var(--slate);" data-i18n="worldwideShipping">Worldwide Shipping</p>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 3rem; border: 1px solid var(--border); border-radius: 10px; margin-top: 3rem;">
+                <h3 style="margin-bottom: 2rem; font-size: 1.5rem;" data-i18n="sendMessage">Send us a Message</h3>
+                <form onsubmit="sendMessage(event)">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;" data-i18n="name">Name</label>
+                        <input type="text" required style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 5px; font-size: 0.95rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;" data-i18n="email">Email</label>
+                        <input type="email" required style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 5px; font-size: 0.95rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;" data-i18n="message">Message</label>
+                        <textarea required rows="5" style="width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 5px; font-size: 0.95rem; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="sendBtn">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page" style="display: none;">
+        <div class="products-page">
+            <div class="page-header">
+                <h1 data-i18n="ourProducts">OUR PRODUCTS</h1>
+                <div class="divider"></div>
+                <p data-i18n="professionalFormulations">Professional-Grade Formulations</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')" data-i18n="allProducts">ALL PRODUCTS</button>
+                <button class="filter-btn" onclick="filterProducts('peeling')" data-i18n="peelingSystems">PEELING SYSTEMS</button>
+                <button class="filter-btn" onclick="filterProducts('masks')" data-i18n="masksTreatments">MASKS</button>
+                <button class="filter-btn" onclick="filterProducts('suncare')" data-i18n="sunProtection">SUN PROTECTION</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal()">×</div>
+            <div class="modal-body" id="product-detail">
+                <!-- Product details loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DERMOCÉAN</h4>
+                <p data-i18n="footerDesc">Professional skincare excellence. Trusted by dermatologists worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="quickLinks">QUICK LINKS</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')" data-i18n="home">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')" data-i18n="products">Products</a></li>
+                    <li><a href="#" onclick="showPage('about')" data-i18n="about">About</a></li>
+                    <li><a href="#" onclick="showPage('contact')" data-i18n="contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="contactInfo">CONTACT</h4>
+                <p>Email: info@dermocean.com</p>
+                <p>Phone: +90 552 123 45 67</p>
+            </div>
+        </div>
+        <div class="footer-bottom" data-i18n="footerCopyright">
+            © 2025 DERMOCÉAN. Professional Skincare Excellence. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">↑</div>
+
+    <!-- Scroll Progress Ring -->
+    <svg class="scroll-progress" id="scroll-progress">
+        <circle cx="25" cy="25" r="23" class="scroll-progress-circle" id="progress-circle"></circle>
+    </svg>
+
+    <!-- WhatsApp Chat Widget -->
+    <div class="chat-widget" onclick="openWhatsApp()" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <div class="quick-action-btn" onclick="openSearch()" title="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+            </svg>
+        </div>
+        <div class="quick-action-btn" onclick="showPage('contact')" title="Contact">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-overlay-content">
+            <input type="text" id="overlay-search" placeholder="Search products..." onkeyup="quickSearch(event)">
+            <button onclick="closeSearch()" style="margin-top: 2rem; padding: 1rem 3rem; background: white; color: var(--charcoal); border: none; border-radius: 5px; cursor: pointer; font-weight: 700;">CLOSE (ESC)</button>
+        </div>
+    </div>
+
+    <script>
+        // Multi-Language System - Professional Translations
+        const translations = {
+            en: {
+                // Navigation
+                home: "HOME",
+                products: "PRODUCTS",
+                about: "ABOUT",
+                contact: "CONTACT",
+                
+                // Top Bar
+                topBar: "✦ FREE CONSULTATION | PROFESSIONAL SKINCARE EXCELLENCE",
+                
+                // Hero
+                heroTitle1: "PROFESSIONAL",
+                heroTitle2: "SKINCARE",
+                heroTitle3: "EXCELLENCE",
+                heroSubtitle: "Pure Nature, Proven Results. Professional skincare excellence.",
+                exploreProducts: "EXPLORE PRODUCTS",
+                
+                // Mega Menu
+                byCategory: "BY CATEGORY",
+                peelingSystems: "Peeling Systems",
+                masksTreatments: "Masks & Treatments",
+                sunProtection: "Sun Protection",
+                collections: "COLLECTIONS",
+                professionalLine: "Professional Line",
+                signatureCollection: "Signature Collection",
+                newArrivals: "New Arrivals",
+                bySkinType: "BY SKIN TYPE",
+                sensitiveSkin: "Sensitive Skin",
+                normalSkin: "Normal Skin",
+                drySkin: "Dry Skin",
+                oilySkin: "Oily Skin",
+                combinationSkin: "Combination Skin",
+                byConcern: "BY CONCERN",
+                antiAging: "Anti-Aging",
+                hydration: "Hydration",
+                brightening: "Brightening",
+                exfoliation: "Exfoliation",
+                
+                // Features
+                naturalTitle: "100% Natural",
+                naturalDesc: "Pure natural ingredients from sustainable sources",
+                scientificTitle: "Scientifically Proven",
+                scientificDesc: "Backed by clinical research and testing",
+                professionalTitle: "Professional Grade",
+                professionalDesc: "Trusted by dermatologists worldwide",
+                resultsTitle: "Visible Results",
+                resultsDesc: "See the difference in your skin",
+                
+                // Newsletter
+                joinCommunity: "Join Our Community",
+                newsletterDesc: "Subscribe to receive exclusive offers, skincare tips, and product updates",
+                emailPlaceholder: "Enter your email",
+                subscribe: "SUBSCRIBE",
+                
+                // Products Page
+                ourProducts: "OUR PRODUCTS",
+                professionalFormulations: "Professional-Grade Formulations",
+                allProducts: "ALL PRODUCTS",
+
+                // Beauty from Nature Section
+                beautyFromNatureTitle: "Beauty from Nature",
+                beautyFromNatureSubtitle: "Harnessing the power of natural ingredients for your skin's health",
+                pureEffectiveTitle: "Pure & Effective",
+                pureEffectiveText1: "Our formulations combine the finest natural ingredients with advanced scientific research. Every product is carefully crafted to deliver visible results while being gentle on your skin.",
+                pureEffectiveText2: "Experience the perfect harmony of nature and science with DERMOCÉAN's professional-grade skincare solutions.",
+                professionalCareTitle: "Professional Care",
+                professionalCareText1: "Trusted by dermatologists and skincare professionals worldwide, DERMOCÉAN delivers clinical-grade results you can see and feel.",
+                professionalCareText2: "From deep exfoliation to intensive hydration, our comprehensive range addresses all your skincare needs.",
+
+                // Product Details
+                viewDetails: "VIEW DETAILS",
+                searchOnline: "SEARCH ONLINE",
+                description: "DESCRIPTION",
+                ingredients: "INGREDIENTS",
+                howToUse: "HOW TO USE",
+                benefits: "BENEFITS",
+                keyIngredients: "Key Ingredients:",
+                application: "Application:",
+                keyBenefits: "Key Benefits:",
+                contactUs: "CONTACT US",
+                
+                // About Page
+                aboutTitle: "ABOUT DERMOCÉAN",
+                aboutIntro: "DERMOCÉAN is a professional skincare brand dedicated to delivering exceptional results through the perfect fusion of nature and science. Our formulations harness the power of natural marine and botanical ingredients, backed by rigorous clinical research.",
+                philosophyTitle: "Our Philosophy",
+                philosophyText: "We believe that effective skincare doesn't require harsh chemicals or synthetic ingredients. By utilizing the purest natural actives combined with cutting-edge dermatological science, we create products that deliver professional-grade results while being gentle on the skin.",
+                commitmentTitle: "Our Commitment",
+                commitment1: "100% Natural Active Ingredients",
+                commitment2: "Clinically Tested and Proven",
+                commitment3: "Dermatologist Recommended",
+                commitment4: "Sustainable and Ethical Sourcing",
+                commitment5: "Cruelty-Free and Environmentally Conscious",
+                
+                // Contact Page
+                contactTitle: "CONTACT US",
+                contactSubtitle: "We're here to help with any questions about our products",
+                email: "EMAIL",
+                phone: "PHONE",
+                location: "LOCATION",
+                worldwideShipping: "Worldwide Shipping",
+                sendMessage: "Send us a Message",
+                name: "Name",
+                message: "Message",
+                sendBtn: "SEND MESSAGE",
+                
+                // Footer
+                footerDesc: "Professional skincare excellence. Trusted by dermatologists worldwide.",
+                quickLinks: "QUICK LINKS",
+                contactInfo: "CONTACT",
+                footerCopyright: "© 2025 DERMOCÉAN. Professional Skincare Excellence. All Rights Reserved.",
+                
+                // Products
+                products: {
+                    1: {
+                        name: "PEELING POWDER",
+                        subtitle: "Professional Exfoliation System",
+                        description: "Professional exfoliation system with green algae extract. Removes dead skin cells and promotes cellular renewal for brighter, smoother skin.",
+                        ingredients: "Green Algae Extract, Calendula, Chamomile Extract, Natural Enzymes",
+                        howToUse: "Mix with Peeling Support Solution to activate. Apply to clean, dry skin. Leave for 5-10 minutes. Rinse thoroughly with lukewarm water.",
+                        benefits: ["Deep Exfoliation", "Cellular Renewal", "Brightening Effect", "Professional Results"]
+                    },
+                    2: {
+                        name: "PEELING SUPPORT SOLUTION",
+                        subtitle: "Activating Treatment Solution",
+                        description: "Activating solution for peeling powder. Enhances exfoliation process and prepares skin for optimal absorption of active ingredients.",
+                        ingredients: "Hydrating Complex, Mineral Salts, Botanical Extracts, pH Balancers",
+                        howToUse: "Mix with Peeling Powder as directed. Apply evenly to face and neck. Follow with appropriate moisturizer.",
+                        benefits: ["Activates Peeling", "Hydrates Skin", "pH Balanced", "Professional Grade"]
+                    },
+                    3: {
+                        name: "CALMING MASK",
+                        subtitle: "Soothing Sensitive Skin Treatment",
+                        description: "Soothing mask for sensitive and reactive skin. Formulated with natural calming ingredients to reduce redness and irritation.",
+                        ingredients: "Green Algae, Calendula, Chamomile, Melissa, Aloe Vera",
+                        howToUse: "Apply generous layer to clean skin. Leave for 15-20 minutes. Rinse with lukewarm water. Use 2-3 times weekly.",
+                        benefits: ["Soothes Irritation", "Reduces Redness", "Calms Sensitive Skin", "Natural Ingredients"]
+                    },
+                    4: {
+                        name: "UVA/UVB SUNSCREEN",
+                        subtitle: "Broad Spectrum Protection",
+                        description: "Water-based broad spectrum sunscreen. Provides superior protection against harmful UV rays while maintaining skin hydration.",
+                        ingredients: "Mineral Filters, Antioxidants, Vitamin E, Hyaluronic Acid",
+                        howToUse: "Apply liberally 15 minutes before sun exposure. Reapply every 2 hours and after swimming or sweating.",
+                        benefits: ["Broad Spectrum Protection", "Water-Based Formula", "Non-Greasy", "Suitable for Sensitive Skin"]
+                    }
+                }
+            },
+            ar: {
+                // Navigation
+                home: "الرئيسية",
+                products: "المنتجات",
+                about: "من نحن",
+                contact: "اتصل بنا",
+                
+                // Top Bar
+                topBar: "✦ استشارة مجانية | العناية الاحترافية بالبشرة",
+                
+                // Hero
+                heroTitle1: "العناية",
+                heroTitle2: "الاحترافية",
+                heroTitle3: "بالبشرة",
+                heroSubtitle: "طبيعة نقية ونتائج مضمونة. العناية الاحترافية بالبشرة.",
+                exploreProducts: "استكشف المنتجات",
+                
+                // Mega Menu
+                byCategory: "حسب الفئة",
+                peelingSystems: "أنظمة التقشير",
+                masksTreatments: "الأقنعة والعلاجات",
+                sunProtection: "الحماية من الشمس",
+                collections: "المجموعات",
+                professionalLine: "الخط الاحترافي",
+                signatureCollection: "المجموعة المميزة",
+                newArrivals: "الجديد لدينا",
+                bySkinType: "حسب نوع البشرة",
+                sensitiveSkin: "البشرة الحساسة",
+                normalSkin: "البشرة العادية",
+                drySkin: "البشرة الجافة",
+                oilySkin: "البشرة الدهنية",
+                combinationSkin: "البشرة المختلطة",
+                byConcern: "حسب المشكلة",
+                antiAging: "مكافحة الشيخوخة",
+                hydration: "الترطيب العميق",
+                brightening: "التفتيح",
+                exfoliation: "التقشير",
+                
+                // Features
+                naturalTitle: "100% طبيعي",
+                naturalDesc: "مكونات طبيعية نقية من مصادر مستدامة",
+                scientificTitle: "مثبت علمياً",
+                scientificDesc: "مدعوم بالأبحاث والاختبارات السريرية",
+                professionalTitle: "درجة احترافية",
+                professionalDesc: "موثوق به من قبل أطباء الجلد في جميع أنحاء العالم",
+                resultsTitle: "نتائج مرئية",
+                resultsDesc: "شاهد الفرق في بشرتك",
+                
+                // Newsletter
+                joinCommunity: "انضمي لعائلتنا",
+                newsletterDesc: "اشتركي لتصلك عروض حصرية ونصائح للعناية بالبشرة وآخر أخبار منتجاتنا",
+                emailPlaceholder: "أدخلي بريدك الإلكتروني",
+                subscribe: "اشترك الآن",
+                
+                // Products Page
+                ourProducts: "منتجاتنا",
+                professionalFormulations: "تركيبات احترافية",
+                allProducts: "جميع المنتجات",
+
+                // Beauty from Nature Section
+                beautyFromNatureTitle: "الجمال من الطبيعة",
+                beautyFromNatureSubtitle: "نسخر قوة المكونات الطبيعية لصحة بشرتك",
+                pureEffectiveTitle: "نقي وفعال",
+                pureEffectiveText1: "تمزج تركيباتنا أفضل المكونات الطبيعية مع الأبحاث العلمية المتقدمة. كل منتج مصنوع بعناية لتقديم نتائج مرئية مع اللطف على بشرتك.",
+                pureEffectiveText2: "اختبري التناغم المثالي بين الطبيعة والعلم مع حلول العناية بالبشرة الاحترافية من DERMOCÉAN.",
+                professionalCareTitle: "عناية احترافية",
+                professionalCareText1: "موثوق به من قبل أطباء الجلد ومحترفي العناية بالبشرة في جميع أنحاء العالم، يقدم DERMOCÉAN نتائج سريرية يمكنك رؤيتها والشعور بها.",
+                professionalCareText2: "من التقشير العميق إلى الترطيب المكثف، تلبي مجموعتنا الشاملة جميع احتياجات العناية ببشرتك.",
+
+                // Product Details
+                viewDetails: "عرض التفاصيل",
+                searchOnline: "بحث على الإنترنت",
+                description: "الوصف",
+                ingredients: "المكونات",
+                howToUse: "طريقة الاستخدام",
+                benefits: "الفوائد",
+                keyIngredients: "المكونات الرئيسية:",
+                application: "الاستخدام:",
+                keyBenefits: "الفوائد الرئيسية:",
+                contactUs: "اتصل بنا",
+                
+                // About Page
+                aboutTitle: "حول DERMOCÉAN",
+                aboutIntro: "DERMOCÉAN علامة تجارية احترافية للعناية بالبشرة، نقدم نتائج استثنائية من خلال المزج المثالي بين الطبيعة والعلم. تعتمد تركيباتنا على قوة المكونات البحرية والنباتية الطبيعية، مدعومة بأبحاث سريرية متقدمة.",
+                philosophyTitle: "فلسفتنا",
+                philosophyText: "نؤمن بأن العناية الفعّالة بالبشرة لا تحتاج إلى مواد كيميائية قاسية أو مكونات صناعية. نستخدم أنقى المكونات الطبيعية مع أحدث علوم الجلدية، لنقدم لك منتجات احترافية لطيفة على بشرتك.",
+                commitmentTitle: "التزامنا",
+                commitment1: "100% مكونات فعالة طبيعية",
+                commitment2: "مختبر سريرياً ومثبت",
+                commitment3: "موصى به من قبل أطباء الجلد",
+                commitment4: "مصادر مستدامة وأخلاقية",
+                commitment5: "خالٍ من القسوة وواعي بيئياً",
+                
+                // Contact Page
+                contactTitle: "اتصل بنا",
+                contactSubtitle: "نحن هنا للمساعدة في أي أسئلة حول منتجاتنا",
+                email: "البريد الإلكتروني",
+                phone: "الهاتف",
+                location: "الموقع",
+                worldwideShipping: "شحن عالمي",
+                sendMessage: "أرسل لنا رسالة",
+                name: "الاسم",
+                message: "الرسالة",
+                sendBtn: "إرسال الرسالة",
+                
+                // Footer
+                footerDesc: "التميز الاحترافي في العناية بالبشرة. موثوق به من قبل أطباء الجلد في جميع أنحاء العالم.",
+                quickLinks: "روابط سريعة",
+                contactInfo: "اتصل",
+                footerCopyright: "© 2025 DERMOCÉAN. التميز الاحترافي في العناية بالبشرة. جميع الحقوق محفوظة.",
+                
+                // Products
+                products: {
+                    1: {
+                        name: "بودرة التقشير",
+                        subtitle: "نظام تقشير احترافي",
+                        description: "نظام تقشير احترافي بخلاصة الطحالب الخضراء. يزيل خلايا الجلد الميتة ويعزز التجديد الخلوي للحصول على بشرة أكثر إشراقاً ونعومة.",
+                        ingredients: "خلاصة الطحالب الخضراء، الكاليندولا، خلاصة البابونج، إنزيمات طبيعية",
+                        howToUse: "امزج مع محلول دعم التقشير للتفعيل. ضعه على بشرة نظيفة وجافة. اتركه لمدة 5-10 دقائق. اشطفه جيداً بالماء الفاتر.",
+                        benefits: ["تقشير عميق", "تجديد خلوي", "تأثير مبيض", "نتائج احترافية"]
+                    },
+                    2: {
+                        name: "محلول دعم التقشير",
+                        subtitle: "محلول علاجي محفز",
+                        description: "محلول محفز لبودرة التقشير. يعزز عملية التقشير ويحضر البشرة للامتصاص الأمثل للمكونات الفعالة.",
+                        ingredients: "مركب مرطب، أملاح معدنية، مستخلصات نباتية، موازنات pH",
+                        howToUse: "امزج مع بودرة التقشير كما هو موضح. ضعه بالتساوي على الوجه والرقبة. اتبعه بمرطب مناسب.",
+                        benefits: ["ينشط التقشير", "يرطب البشرة", "متوازن pH", "درجة احترافية"]
+                    },
+                    3: {
+                        name: "قناع مهدئ",
+                        subtitle: "علاج مهدئ للبشرة الحساسة",
+                        description: "قناع مهدئ للبشرة الحساسة والمتفاعلة. مصمم بمكونات طبيعية مهدئة لتقليل الاحمرار والتهيج.",
+                        ingredients: "الطحالب الخضراء، الكاليندولا، البابونج، المليسا، الألوفيرا",
+                        howToUse: "ضع طبقة سخية على بشرة نظيفة. اتركه لمدة 15-20 دقيقة. اشطفه بالماء الفاتر. استخدمه 2-3 مرات أسبوعياً.",
+                        benefits: ["يهدئ التهيج", "يقلل الاحمرار", "يهدئ البشرة الحساسة", "مكونات طبيعية"]
+                    },
+                    4: {
+                        name: "واقي شمس UVA/UVB",
+                        subtitle: "حماية واسعة الطيف",
+                        description: "واقي شمس مائي واسع الطيف. يوفر حماية فائقة ضد الأشعة فوق البنفسجية الضارة مع الحفاظ على ترطيب البشرة.",
+                        ingredients: "مرشحات معدنية، مضادات أكسدة، فيتامين E، حمض الهيالورونيك",
+                        howToUse: "ضعه بسخاء قبل 15 دقيقة من التعرض للشمس. أعد التطبيق كل ساعتين وبعد السباحة أو التعرق.",
+                        benefits: ["حماية واسعة الطيف", "تركيبة مائية", "غير دهني", "مناسب للبشرة الحساسة"]
+                    }
+                }
+            },
+            fr: {
+                // Navigation
+                home: "ACCUEIL",
+                products: "PRODUITS",
+                about: "À PROPOS",
+                contact: "CONTACT",
+                
+                // Top Bar
+                topBar: "✦ CONSULTATION GRATUITE | SOINS PROFESSIONNELS DE LA PEAU",
+                
+                // Hero
+                heroTitle1: "SOINS",
+                heroTitle2: "PROFESSIONNELS",
+                heroTitle3: "D'EXCELLENCE",
+                heroSubtitle: "Nature Pure, Résultats Garantis. Excellence professionnelle des soins de la peau.",
+                exploreProducts: "DÉCOUVRIR NOS PRODUITS",
+                
+                // Mega Menu
+                byCategory: "PAR CATÉGORIE",
+                peelingSystems: "Systèmes de Peeling",
+                masksTreatments: "Masques et Traitements",
+                sunProtection: "Protection Solaire",
+                collections: "COLLECTIONS",
+                professionalLine: "Ligne Professionnelle",
+                signatureCollection: "Collection Signature",
+                newArrivals: "Nos Nouveautés",
+                bySkinType: "PAR TYPE DE PEAU",
+                sensitiveSkin: "Peau Sensible",
+                normalSkin: "Peau Normale",
+                drySkin: "Peau Sèche",
+                oilySkin: "Peau Grasse",
+                combinationSkin: "Peau Mixte",
+                byConcern: "PAR PRÉOCCUPATION",
+                antiAging: "Anti-Âge",
+                hydration: "Hydratation",
+                brightening: "Éclaircissement",
+                exfoliation: "Exfoliation",
+                
+                // Features
+                naturalTitle: "100% Naturel",
+                naturalDesc: "Ingrédients naturels purs provenant de sources durables",
+                scientificTitle: "Scientifiquement Prouvé",
+                scientificDesc: "Soutenu par la recherche clinique et les tests",
+                professionalTitle: "Qualité Professionnelle",
+                professionalDesc: "Approuvé par les dermatologues du monde entier",
+                resultsTitle: "Résultats Visibles",
+                resultsDesc: "Voyez la différence sur votre peau",
+                
+                // Newsletter
+                joinCommunity: "Rejoignez Notre Communauté",
+                newsletterDesc: "Abonnez-vous pour recevoir des offres exclusives, des conseils de soins de la peau et des mises à jour de produits",
+                emailPlaceholder: "Entrez votre email",
+                subscribe: "S'ABONNER",
+                
+                // Products Page
+                ourProducts: "NOS PRODUITS",
+                professionalFormulations: "Formulations Professionnelles",
+                allProducts: "TOUS LES PRODUITS",
+
+                // Beauty from Nature Section
+                beautyFromNatureTitle: "La Beauté de la Nature",
+                beautyFromNatureSubtitle: "Exploiter le pouvoir des ingrédients naturels pour la santé de votre peau",
+                pureEffectiveTitle: "Pur et Efficace",
+                pureEffectiveText1: "Nos formulations combinent les meilleurs ingrédients naturels avec une recherche scientifique avancée. Chaque produit est soigneusement élaboré pour offrir des résultats visibles tout en étant doux pour votre peau.",
+                pureEffectiveText2: "Découvrez l'harmonie parfaite entre nature et science avec les solutions de soins de la peau professionnelles de DERMOCÉAN.",
+                professionalCareTitle: "Soins Professionnels",
+                professionalCareText1: "Approuvé par les dermatologues et les professionnels des soins de la peau du monde entier, DERMOCÉAN offre des résultats de qualité clinique que vous pouvez voir et ressentir.",
+                professionalCareText2: "De l'exfoliation en profondeur à l'hydratation intensive, notre gamme complète répond à tous vos besoins en matière de soins de la peau.",
+
+                // Product Details
+                viewDetails: "VOIR DÉTAILS",
+                searchOnline: "RECHERCHER EN LIGNE",
+                description: "DESCRIPTION",
+                ingredients: "INGRÉDIENTS",
+                howToUse: "MODE D'EMPLOI",
+                benefits: "AVANTAGES",
+                keyIngredients: "Ingrédients Clés:",
+                application: "Application:",
+                keyBenefits: "Avantages Clés:",
+                contactUs: "CONTACTEZ-NOUS",
+                
+                // About Page
+                aboutTitle: "À PROPOS DE DERMOCÉAN",
+                aboutIntro: "DERMOCÉAN est une marque professionnelle de soins de la peau, offrant des résultats exceptionnels grâce à l'alliance parfaite entre nature et science. Nos formules utilisent des ingrédients marins et botaniques naturels, soutenus par des recherches cliniques avancées.",
+                philosophyTitle: "Notre Philosophie",
+                philosophyText: "Nous croyons que les soins efficaces de la peau n'ont pas besoin de produits chimiques agressifs ou d'ingrédients synthétiques. Nous utilisons les actifs naturels les plus purs combinés à la science dermatologique de pointe, pour créer des produits professionnels et doux pour votre peau.",
+                commitmentTitle: "Notre Engagement",
+                commitment1: "100% d'Ingrédients Actifs Naturels",
+                commitment2: "Testé Cliniquement et Prouvé",
+                commitment3: "Recommandé par les Dermatologues",
+                commitment4: "Approvisionnement Durable et Éthique",
+                commitment5: "Sans Cruauté et Respectueux de l'Environnement",
+                
+                // Contact Page
+                contactTitle: "CONTACTEZ-NOUS",
+                contactSubtitle: "Nous sommes là pour répondre à toutes vos questions sur nos produits",
+                email: "EMAIL",
+                phone: "TÉLÉPHONE",
+                location: "EMPLACEMENT",
+                worldwideShipping: "Expédition Mondiale",
+                sendMessage: "Envoyez-nous un Message",
+                name: "Nom",
+                message: "Message",
+                sendBtn: "ENVOYER LE MESSAGE",
+                
+                // Footer
+                footerDesc: "Excellence professionnelle en soins de la peau. Approuvé par les dermatologues du monde entier.",
+                quickLinks: "LIENS RAPIDES",
+                contactInfo: "CONTACT",
+                footerCopyright: "© 2025 DERMOCÉAN. Excellence Professionnelle en Soins de la Peau. Tous Droits Réservés.",
+                
+                // Products
+                products: {
+                    1: {
+                        name: "POUDRE DE PEELING",
+                        subtitle: "Système d'Exfoliation Professionnelle",
+                        description: "Système d'exfoliation professionnelle avec extrait d'algues vertes. Élimine les cellules mortes de la peau et favorise le renouvellement cellulaire pour une peau plus lumineuse et plus lisse.",
+                        ingredients: "Extrait d'Algues Vertes, Calendula, Extrait de Camomille, Enzymes Naturelles",
+                        howToUse: "Mélanger avec la Solution de Support de Peeling pour activer. Appliquer sur une peau propre et sèche. Laisser poser 5-10 minutes. Rincer abondamment à l'eau tiède.",
+                        benefits: ["Exfoliation Profonde", "Renouvellement Cellulaire", "Effet Éclaircissant", "Résultats Professionnels"]
+                    },
+                    2: {
+                        name: "SOLUTION DE SUPPORT DE PEELING",
+                        subtitle: "Solution de Traitement Activante",
+                        description: "Solution activante pour la poudre de peeling. Améliore le processus d'exfoliation et prépare la peau pour une absorption optimale des ingrédients actifs.",
+                        ingredients: "Complexe Hydratant, Sels Minéraux, Extraits Botaniques, Équilibrants de pH",
+                        howToUse: "Mélanger avec la Poudre de Peeling selon les instructions. Appliquer uniformément sur le visage et le cou. Suivre avec un hydratant approprié.",
+                        benefits: ["Active le Peeling", "Hydrate la Peau", "pH Équilibré", "Qualité Professionnelle"]
+                    },
+                    3: {
+                        name: "MASQUE APAISANT",
+                        subtitle: "Traitement Apaisant pour Peau Sensible",
+                        description: "Masque apaisant pour les peaux sensibles et réactives. Formulé avec des ingrédients naturels apaisants pour réduire les rougeurs et les irritations.",
+                        ingredients: "Algues Vertes, Calendula, Camomille, Mélisse, Aloe Vera",
+                        howToUse: "Appliquer une couche généreuse sur une peau propre. Laisser poser 15-20 minutes. Rincer à l'eau tiède. Utiliser 2-3 fois par semaine.",
+                        benefits: ["Apaise les Irritations", "Réduit les Rougeurs", "Calme la Peau Sensible", "Ingrédients Naturels"]
+                    },
+                    4: {
+                        name: "ÉCRAN SOLAIRE UVA/UVB",
+                        subtitle: "Protection à Large Spectre",
+                        description: "Écran solaire à base d'eau à large spectre. Offre une protection supérieure contre les rayons UV nocifs tout en maintenant l'hydratation de la peau.",
+                        ingredients: "Filtres Minéraux, Antioxydants, Vitamine E, Acide Hyaluronique",
+                        howToUse: "Appliquer généreusement 15 minutes avant l'exposition au soleil. Réappliquer toutes les 2 heures et après la baignade ou la transpiration.",
+                        benefits: ["Protection à Large Spectre", "Formule à Base d'Eau", "Non Gras", "Convient aux Peaux Sensibles"]
+                    }
+                }
+            },
+            tr: {
+                // Navigation
+                home: "ANA SAYFA",
+                products: "ÜRÜNLER",
+                about: "HAKKIMIZDA",
+                contact: "İLETİŞİM",
+
+                // Top Bar
+                topBar: "✦ ÜCRETSİZ DANIŞMA | PROFESYONEL CİLT BAKIMI MÜKEMMELLİĞİ",
+
+                // Hero
+                heroTitle1: "PROFESYONEL",
+                heroTitle2: "CİLT BAKIMI",
+                heroTitle3: "MÜKEMMELLİĞİ",
+                heroSubtitle: "Saf Doğa, Garantili Sonuçlar. Profesyonel cilt bakım mükemmelliği.",
+                exploreProducts: "ÜRÜNLERİ KEŞFET",
+
+                // Mega Menu
+                byCategory: "KATEGORİYE GÖRE",
+                peelingSystems: "Peeling Sistemleri",
+                masksTreatments: "Maskeler ve Bakımlar",
+                sunProtection: "Güneş Koruma",
+                collections: "KOLEKSİYONLAR",
+                professionalLine: "Profesyonel Hat",
+                signatureCollection: "İmza Koleksiyonu",
+                newArrivals: "Yeni Ürünler",
+                bySkinType: "CİLT TİPİNE GÖRE",
+                sensitiveSkin: "Hassas Cilt",
+                normalSkin: "Normal Cilt",
+                drySkin: "Kuru Cilt",
+                oilySkin: "Yağlı Cilt",
+                combinationSkin: "Karma Cilt",
+                byConcern: "SORUNA GÖRE",
+                antiAging: "Yaşlanma Karşıtı",
+                hydration: "Nemlendirme",
+                brightening: "Aydınlatma",
+                exfoliation: "Peeling",
+
+                // Features
+                naturalTitle: "100% Doğal",
+                naturalDesc: "Sürdürülebilir kaynaklardan saf doğal içerikler",
+                scientificTitle: "Bilimsel Olarak Kanıtlanmış",
+                scientificDesc: "Klinik araştırma ve testlerle desteklenir",
+                professionalTitle: "Profesyonel Kalite",
+                professionalDesc: "Dünya çapında dermatologlar tarafından güvenilir",
+                resultsTitle: "Görünür Sonuçlar",
+                resultsDesc: "Cildinizde farkı görün",
+
+                // Newsletter
+                joinCommunity: "Ailemize Katılın",
+                newsletterDesc: "Özel teklifler, cilt bakımı ipuçları ve ürün güncellemeleri almak için abone olun",
+                emailPlaceholder: "E-postanızı girin",
+                subscribe: "ABONE OL",
+
+                // Products Page
+                ourProducts: "ÜRÜNLERİMİZ",
+                professionalFormulations: "Profesyonel Formülasyonlar",
+                allProducts: "TÜM ÜRÜNLER",
+
+                // Beauty from Nature Section
+                beautyFromNatureTitle: "Doğadan Güzellik",
+                beautyFromNatureSubtitle: "Cildinizin sağlığı için doğal bileşenlerin gücünden yararlanma",
+                pureEffectiveTitle: "Saf ve Etkili",
+                pureEffectiveText1: "Formüllerimiz, en iyi doğal bileşenleri ileri bilimsel araştırmalarla birleştiriyor. Her ürün, cildinize nazik davranırken görünür sonuçlar sunmak için özenle hazırlanmıştır.",
+                pureEffectiveText2: "DERMOCÉAN'ın profesyonel cilt bakım çözümleriyle doğa ve bilimin mükemmel uyumunu deneyimleyin.",
+                professionalCareTitle: "Profesyonel Bakım",
+                professionalCareText1: "Dünya çapında dermatologlar ve cilt bakım uzmanları tarafından güvenilen DERMOCÉAN, görebileceğiniz ve hissedebileceğiniz klinik düzeyde sonuçlar sunar.",
+                professionalCareText2: "Derin peeling'den yoğun nemlendirmeye kadar, kapsamlı ürün yelpazemiz tüm cilt bakım ihtiyaçlarınızı karşılar.",
+
+                // Product Details
+                viewDetails: "DETAYLARI GÖR",
+                searchOnline: "ONLINE ARA",
+                description: "AÇIKLAMA",
+                ingredients: "İÇERİKLER",
+                howToUse: "KULLANIM ŞEKLİ",
+                benefits: "FAYDALAR",
+                keyIngredients: "Ana İçerikler:",
+                application: "Uygulama:",
+                keyBenefits: "Ana Faydalar:",
+                contactUs: "BİZE ULAŞIN",
+
+                // About Page
+                aboutTitle: "DERMOCÉAN HAKKINDA",
+                aboutIntro: "DERMOCÉAN, doğa ve bilimin mükemmel ittifakıyla olağanüstü sonuçlar sunan profesyonel bir cilt bakımı markasıdır. Formüllerimiz, ileri klinik araştırmalarla desteklenen doğal deniz ve bitkisel içeriklerin gücünü kullanır.",
+                philosophyTitle: "Felsefemiz",
+                philosophyText: "Etkili cilt bakımının sert kimyasallara veya sentetik içeriklere ihtiyacı olmadığına inanıyoruz. En saf doğal aktif maddeleri en son dermatolojik bilimle birleştirerek, cildinize nazik profesyonel ürünler yaratıyoruz.",
+                commitmentTitle: "Taahhüdümüz",
+                commitment1: "100% Doğal Aktif İçerikler",
+                commitment2: "Klinik Olarak Test Edilmiş ve Kanıtlanmış",
+                commitment3: "Dermatologlar Tarafından Tavsiye Edilir",
+                commitment4: "Sürdürülebilir ve Etik Kaynak",
+                commitment5: "Hayvanlara Eziyet Yok ve Çevre Dostu",
+
+                // Contact Page
+                contactTitle: "BİZE ULAŞIN",
+                contactSubtitle: "Ürünlerimizle ilgili sorularınız için buradayız",
+                email: "E-POSTA",
+                phone: "TELEFON",
+                location: "KONUM",
+                worldwideShipping: "Dünya Çapında Kargo",
+                sendMessage: "Bize Mesaj Gönderin",
+                name: "Ad",
+                message: "Mesaj",
+                sendBtn: "MESAJ GÖNDER",
+
+                // Footer
+                footerDesc: "Profesyonel cilt bakımı mükemmelliği. Dünya çapında dermatologlar tarafından güvenilir.",
+                quickLinks: "HIZLI LİNKLER",
+                contactInfo: "İLETİŞİM",
+                footerCopyright: "© 2025 DERMOCÉAN. Profesyonel Cilt Bakımı Mükemmelliği. Tüm Hakları Saklıdır.",
+
+                // Products
+                products: {
+                    1: {
+                        name: "PEELİNG TOZU",
+                        subtitle: "Profesyonel Peeling Sistemi",
+                        description: "Yeşil alg özlü profesyonel peeling sistemi. Ölü cilt hücrelerini temizler ve daha parlak, daha pürüzsüz bir cilt için hücre yenilenmesini destekler.",
+                        ingredients: "Yeşil Alg Özü, Calendula, Papatya Özü, Doğal Enzimler",
+                        howToUse: "Aktive etmek için Peeling Destek Solüsyonu ile karıştırın. Temiz, kuru cilde uygulayın. 5-10 dakika bekletin. Ilık suyla iyice durulayın.",
+                        benefits: ["Derin Peeling", "Hücre Yenilenmesi", "Aydınlatma Etkisi", "Profesyonel Sonuçlar"]
+                    },
+                    2: {
+                        name: "PEELİNG DESTEK SOLÜSYONU",
+                        subtitle: "Aktive Edici Bakım Solüsyonu",
+                        description: "Peeling tozu için aktive edici solüsyon. Peeling işlemini güçlendirir ve cildi aktif içeriklerin optimal emilimi için hazırlar.",
+                        ingredients: "Nemlendirici Kompleks, Mineral Tuzlar, Bitkisel Özler, pH Dengeleyiciler",
+                        howToUse: "Peeling Tozu ile belirtildiği gibi karıştırın. Yüz ve boyun bölgesine eşit şekilde uygulayın. Uygun bir nemlendiriciyle takip edin.",
+                        benefits: ["Peeling'i Aktive Eder", "Cildi Nemlendirir", "pH Dengeli", "Profesyonel Kalite"]
+                    },
+                    3: {
+                        name: "YATIŠTIRICI MASKE",
+                        subtitle: "Hassas Ciltler İçin Yatıştırıcı Bakım",
+                        description: "Hassas ve reaktif ciltler için yatıştırıcı maske. Kızarıklığı ve tahrişi azaltmak için doğal yatıştırıcı içeriklerle formüle edilmiştir.",
+                        ingredients: "Yeşil Alg, Calendula, Papatya, Melisa, Aloe Vera",
+                        howToUse: "Temiz cilde cömert bir tabaka uygulayın. 15-20 dakika bekletin. Ilık suyla durulayın. Haftada 2-3 kez kullanın.",
+                        benefits: ["Tahrişi Yatıştırır", "Kızarıklığı Azaltır", "Hassas Cildi Sakinleştirir", "Doğal İçerikler"]
+                    },
+                    4: {
+                        name: "UVA/UVB GÜNEŞ KREMİ",
+                        subtitle: "Geniş Spektrum Koruma",
+                        description: "Su bazlı geniş spektrum güneş kremi. Cilt nemini korurken zararlı UV ışınlarına karşı üstün koruma sağlar.",
+                        ingredients: "Mineral Filtreler, Antioksidanlar, E Vitamini, Hyaluronik Asit",
+                        howToUse: "Güneşe maruz kalmadan 15 dakika önce bol miktarda uygulayın. Her 2 saatte bir ve yüzme veya terleme sonrası yeniden uygulayın.",
+                        benefits: ["Geniş Spektrum Koruma", "Su Bazlı Formül", "Yağsız", "Hassas Ciltler İçin Uygundur"]
+                    }
+                }
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Change Language Function
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update direction for Arabic
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.body.style.fontFamily = "'Tajawal', 'Almarai', sans-serif";
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.body.style.fontFamily = "'Lato', sans-serif";
+            }
+
+            // Update current language display
+            document.getElementById('current-lang').textContent = lang.toUpperCase();
+
+            // Force immediate translation update
+            setTimeout(() => {
+                updatePageContent();
+            }, 0);
+
+            const messages = {
+                en: 'Language changed to English',
+                ar: 'تم تغيير اللغة إلى العربية',
+                fr: 'Langue changée en français',
+                tr: 'Dil Türkçe olarak değiştirildi'
+            };
+            showToast(messages[lang] || messages.en);
+        }
+
+        // Update All Page Content
+        function updatePageContent() {
+            const t = translations[currentLang];
+
+            // Update all text elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const keys = key.split('.');
+                let value = t;
+                for (let k of keys) {
+                    if (value && value[k] !== undefined) {
+                        value = value[k];
+                    } else {
+                        value = null;
+                        break;
+                    }
+                }
+                // Only update if value is a string (not an object or undefined)
+                if (value && typeof value === 'string') {
+                    // Force update text content
+                    el.innerHTML = '';
+                    el.textContent = value;
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key] && typeof t[key] === 'string') {
+                    el.placeholder = t[key];
+                }
+            });
+
+            // Reload products with new language
+            loadProducts(currentFilter);
+        }
+
+        // Product Database - DERMOCÉAN Products Only
+        const products = [
+            {
+                id: 1,
+                name: "PEELING POWDER",
+                subtitle: "بودر التقشير",
+                category: "peeling",
+                tags: ["professional", "new"],
+                image: "img/بودر التقشير.png",
+                description: "Professional exfoliation system with green algae extract. Removes dead skin cells and promotes cellular renewal for brighter, smoother skin.",
+                ingredients: "Green Algae Extract, Calendula, Chamomile Extract, Natural Enzymes",
+                howToUse: "Mix with Peeling Support Solution to activate. Apply to clean, dry skin. Leave for 5-10 minutes. Rinse thoroughly with lukewarm water.",
+                benefits: ["Deep Exfoliation", "Cellular Renewal", "Brightening Effect", "Professional Results"]
+            },
+            {
+                id: 2,
+                name: "PEELING SUPPORT SOLUTION",
+                subtitle: "سائل دعم التقشير",
+                category: "peeling",
+                tags: ["professional"],
+                image: "img/سائل دعم البودر.png",
+                description: "Activating solution for peeling powder. Enhances exfoliation process and prepares skin for optimal absorption of active ingredients.",
+                ingredients: "Hydrating Complex, Mineral Salts, Botanical Extracts, pH Balancers",
+                howToUse: "Mix with Peeling Powder as directed. Apply evenly to face and neck. Follow with appropriate moisturizer.",
+                benefits: ["Activates Peeling", "Hydrates Skin", "pH Balanced", "Professional Grade"]
+            },
+            {
+                id: 3,
+                name: "CALMING MASK",
+                subtitle: "قناع مهدئ",
+                category: "masks",
+                tags: ["bestseller", "sensitive"],
+                image: "img/ماسك لترطيب وتخفيف تهيج البشرة.png",
+                description: "Soothing mask for sensitive and reactive skin. Formulated with natural calming ingredients to reduce redness and irritation.",
+                ingredients: "Green Algae, Calendula, Chamomile, Melissa, Aloe Vera",
+                howToUse: "Apply generous layer to clean skin. Leave for 15-20 minutes. Rinse with lukewarm water. Use 2-3 times weekly.",
+                benefits: ["Soothes Irritation", "Reduces Redness", "Calms Sensitive Skin", "Natural Ingredients"]
+            },
+            {
+                id: 4,
+                name: "UVA/UVB SUNSCREEN",
+                subtitle: "واقي شمس",
+                category: "suncare",
+                tags: ["professional", "daily"],
+                image: "img/واقي شمس.png",
+                description: "Water-based broad spectrum sunscreen. Provides superior protection against harmful UV rays while maintaining skin hydration.",
+                ingredients: "Mineral Filters, Antioxidants, Vitamin E, Hyaluronic Acid",
+                howToUse: "Apply liberally 15 minutes before sun exposure. Reapply every 2 hours and after swimming or sweating.",
+                benefits: ["Broad Spectrum Protection", "Water-Based Formula", "Non-Greasy", "Suitable for Sensitive Skin"]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Initialize
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1000);
+            updatePageContent();
+            loadProducts();
+            // Ensure translations are applied after a short delay
+            setTimeout(() => {
+                updatePageContent();
+            }, 100);
+        });
+
+        // Show/Hide Pages
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(page + '-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (page === 'products') {
+                loadProducts();
+            }
+        }
+
+        // Load Products
+        function loadProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            let filtered = products;
+            if (filter !== 'all') {
+                filtered = products.filter(p =>
+                    p.category === filter || p.tags.includes(filter)
+                );
+            }
+
+            const t = translations[currentLang];
+            filtered.forEach(product => {
+                // Get translated product info if available
+                const translatedProduct = t.products && t.products[product.id] ? t.products[product.id] : null;
+                const productName = translatedProduct ? translatedProduct.name : product.name;
+                const productSubtitle = translatedProduct ? translatedProduct.subtitle : product.subtitle;
+
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        ${product.tags.includes('new') ? '<div class="product-badge">NEW</div>' : ''}
+                        <img src="${product.image}" alt="${productName}" loading="eager" style="max-width: 100%; height: auto;">
+                        <div class="product-overlay">
+                            <button class="overlay-btn" onclick="viewProduct(${product.id})">${t.viewDetails || 'VIEW DETAILS'}</button>
+                            <button class="overlay-btn" onclick="searchOnline('${productName}')">${t.searchOnline || 'SEARCH ONLINE'}</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${productName}</h3>
+                        <p class="product-subtitle">${productSubtitle}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            const productsText = currentLang === 'ar' ? 'منتج' :
+                                currentLang === 'fr' ? 'produit(s)' :
+                                currentLang === 'tr' ? 'ürün' : 'product(s)';
+            showToast(`${filtered.length} ${productsText}`);
+        }
+
+        // Filter Products
+        function filterProducts(filter) {
+            currentFilter = filter;
+            loadProducts(filter);
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // View Product Details
+        function viewProduct(id) {
+            const product = products.find(p => p.id === id);
+            const modal = document.getElementById('product-modal');
+            const detail = document.getElementById('product-detail');
+
+            // Get translations
+            const t = translations[currentLang];
+            const translatedProduct = t.products && t.products[product.id] ? t.products[product.id] : null;
+
+            // Use translated content if available, otherwise use default
+            const productName = translatedProduct ? translatedProduct.name : product.name;
+            const productSubtitle = translatedProduct ? translatedProduct.subtitle : product.subtitle;
+            const productDescription = translatedProduct ? translatedProduct.description : product.description;
+            const productIngredients = translatedProduct ? translatedProduct.ingredients : product.ingredients;
+            const productHowToUse = translatedProduct ? translatedProduct.howToUse : product.howToUse;
+            const productBenefits = translatedProduct ? translatedProduct.benefits : product.benefits;
+
+            detail.innerHTML = `
+                <div class="product-detail">
+                    <div class="product-detail-image">
+                        <img src="${product.image}" alt="${productName}" loading="eager" style="max-width: 100%; height: auto;">
+                    </div>
+                    <div class="product-detail-info">
+                        <h2>${productName}</h2>
+                        <p class="subtitle">${productSubtitle}</p>
+                        <p class="description">${productDescription}</p>
+
+                        <div class="product-tabs">
+                            <button class="tab-btn active" onclick="showTab(0)">${t.description || 'DESCRIPTION'}</button>
+                            <button class="tab-btn" onclick="showTab(1)">${t.ingredients || 'INGREDIENTS'}</button>
+                            <button class="tab-btn" onclick="showTab(2)">${t.howToUse || 'HOW TO USE'}</button>
+                            <button class="tab-btn" onclick="showTab(3)">${t.benefits || 'BENEFITS'}</button>
+                        </div>
+
+                        <div class="tab-content active">
+                            <p>${productDescription}</p>
+                        </div>
+
+                        <div class="tab-content">
+                            <p><strong>${t.keyIngredients || 'Key Ingredients:'}</strong></p>
+                            <p>${productIngredients}</p>
+                        </div>
+
+                        <div class="tab-content">
+                            <p><strong>${t.application || 'Application:'}</strong></p>
+                            <p>${productHowToUse}</p>
+                        </div>
+
+                        <div class="tab-content">
+                            <p><strong>${t.keyBenefits || 'Key Benefits:'}</strong></p>
+                            <ul>
+                                ${productBenefits.map(b => `<li>${b}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="searchOnline('${productName}')">${t.searchOnline || 'SEARCH ONLINE'}</button>
+                            <button class="btn btn-primary" onclick="contactUs('${productName}')">${t.contactUs || 'CONTACT US'}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        // Show Tab
+        function showTab(index) {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        // Search Online
+        function searchOnline(productName) {
+            const query = encodeURIComponent(productName + " DERMOCÉAN skincare");
+            window.open(`https://www.google.com/search?q=${query}`, '_blank');
+            showToast('Opening web search...');
+        }
+
+        // Contact Us
+        function contactUs(productName) {
+            showToast(`Inquiry about: ${productName}`);
+            alert(`Thank you for your interest in ${productName}!\n\nPlease contact us at:\nEmail: info@dermocean.com\nPhone: +90 552 123 45 67\nWhatsApp: +90 552 123 45 67`);
+        }
+
+        // Newsletter Subscribe
+        function subscribe() {
+            const email = document.getElementById('newsletter-email').value;
+            if (email) {
+                showToast('Thank you for subscribing!');
+                document.getElementById('newsletter-email').value = '';
+            } else {
+                showToast('Please enter your email address');
+            }
+        }
+
+        // Send Message
+        function sendMessage(e) {
+            e.preventDefault();
+            showToast('Message sent successfully! We will contact you soon.');
+            e.target.reset();
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('product-modal').classList.remove('active');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobile-menu-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+        }
+
+        function closeMobileMenu() {
+            const sidebar = document.getElementById('mobile-menu-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Scroll Progress Indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.getElementById('scroll-top');
+            const progressCircle = document.getElementById('progress-circle');
+            
+            const scrollTotal = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (window.scrollY / scrollTotal) * 157;
+            
+            if (progressCircle) {
+                progressCircle.style.strokeDashoffset = 157 - scrollProgress;
+            }
+            
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // WhatsApp Integration
+        function openWhatsApp() {
+            const phone = "905521234567"; // Turkish WhatsApp number
+            const message = encodeURIComponent("Hello! I'm interested in DERMOCÉAN products.");
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            showToast('Opening WhatsApp...');
+        }
+
+        // Quick Search Overlay
+        function openSearch() {
+            document.getElementById('search-overlay').classList.add('active');
+            document.getElementById('overlay-search').focus();
+        }
+
+        function closeSearch() {
+            document.getElementById('search-overlay').classList.remove('active');
+        }
+
+        function quickSearch(e) {
+            if (e.key === 'Enter') {
+                const query = e.target.value;
+                showPage('products');
+                document.getElementById('search-input').value = query;
+                searchProducts();
+                closeSearch();
+            } else if (e.key === 'Escape') {
+                closeSearch();
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeSearch();
+                closeModal();
+                closeMobileMenu();
+            }
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                openSearch();
+            }
+        });
+
+        // Update language indicator
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            
+            const langNames = { en: 'EN', ar: 'ع', fr: 'FR' };
+            document.getElementById('current-lang').textContent = langNames[lang];
+            
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.body.style.fontFamily = "'Cairo', 'Inter', sans-serif";
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.body.style.fontFamily = "'Inter', sans-serif";
+            }
+            
+            updatePageContent();
+            showToast(lang === 'en' ? 'Language changed to English' : 
+                      lang === 'ar' ? 'تم تغيير اللغة إلى العربية' : 
+                      'Langue changée en français');
+        }
+
+        // Close modal on outside click
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-modal') {
+                closeModal();
+            }
+        });
+
+        console.log('DERMOCÉAN - Professional Skincare Platform Loaded');
+    </script>
+</body>
+</html>

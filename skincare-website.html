@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوميير - العناية الفاخرة بالبشرة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #c9a961;
+            --secondary-color: #2c3e50;
+            --accent-color: #e8dcc4;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --bg-light: #faf9f7;
+            --bg-white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #c9a961 0%, #e8dcc4 100%);
+            --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--bg-white);
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        nav.scrolled {
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        
+        .hero-bg-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape1 {
+            width: 600px;
+            height: 600px;
+            background: var(--primary-color);
+            top: -300px;
+            left: -300px;
+            animation-delay: 0s;
+        }
+        
+        .shape2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-color);
+            bottom: -250px;
+            right: -250px;
+            animation-delay: 5s;
+        }
+        
+        .shape3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #c9a961, #e8dcc4);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-30px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(30px) rotate(240deg);
+            }
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-text {
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 169, 97, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .hero-image {
+            position: relative;
+            animation: slideInLeft 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.5s ease;
+        }
+        
+        .hero-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            animation: floatCard 3s ease-in-out infinite;
+        }
+        
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating-card-1 {
+            bottom: 50px;
+            left: -30px;
+            z-index: 3;
+        }
+        
+        .floating-card-2 {
+            top: 50px;
+            right: -30px;
+            z-index: 3;
+        }
+        
+        .floating-card h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .floating-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: var(--bg-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 5rem 2rem;
+            background: var(--bg-light);
+        }
+        
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 2rem;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(201, 169, 97, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .view-details-btn {
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .view-details-btn {
+            transform: translateY(0);
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-category {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .product-benefits {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .benefit-tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image-main {
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .about-image-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-stats {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .about-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .about-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .about-feature-text {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: var(--bg-light);
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+        }
+        
+        .testimonial-text {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .author-info p {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 0.3rem;
+            margin-top: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: white;
+        }
+        
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-details p {
+            color: var(--text-light);
+        }
+        
+        .contact-form {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h4 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(201, 169, 97, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-soft);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image-container {
+                height: 400px;
+            }
+            
+            .floating-card-1,
+            .floating-card-2 {
+                display: none;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                position: static;
+                transform: none;
+                margin-top: 2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid,
+            .products-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        
+        .slide-up {
+            animation: slideUp 1s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Product Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .modal-header {
+            position: relative;
+            height: 300px;
+            border-radius: 30px 30px 0 0;
+            overflow: hidden;
+        }
+        
+        .modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 3rem;
+        }
+        
+        .modal-body h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-category {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-features {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-features h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-features ul {
+            list-style: none;
+        }
+        
+        .modal-features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .modal-features li::before {
+            content: "✓";
+            width: 25px;
+            height: 25px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .ingredients {
+            margin-top: 2rem;
+        }
+        
+        .ingredients h3 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .ingredients-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .ingredient-tag {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">لوميير</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">الرئيسية</a>
+                <a href="#features">مميزاتنا</a>
+                <a href="#products">المنتجات</a>
+                <a href="#about">من نحن</a>
+                <a href="#testimonials">آراء العملاء</a>
+                <a href="#contact">تواصل معنا</a>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>جمالك يبدأ من بشرة صحية</h1>
+                <p class="subtitle">تقنيات متقدمة للعناية الفائقة</p>
+                <p>نقدم لك أفضل منتجات العناية بالبشرة المصممة خصيصاً لتلبية احتياجات بشرتك الفريدة. مع تركيبات طبيعية وعلمية متطورة، نضمن لك نتائج مرئية وطويلة الأمد.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">اكتشف منتجاتنا</a>
+                    <a href="#about" class="btn btn-secondary">تعرف علينا</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=800&h=600&fit=crop" alt="منتجات العناية بالبشرة">
+                </div>
+                <div class="floating-card floating-card-1">
+                    <h4>100% طبيعي</h4>
+                    <p>مكونات عضوية معتمدة</p>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <h4>نتائج مثبتة</h4>
+                    <p>خلال 4 أسابيع فقط</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>لماذا تختار لوميير؟</h2>
+            <p>نجمع بين قوة الطبيعة والعلم لنقدم لك تجربة عناية استثنائية</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>مكونات طبيعية</h3>
+                <p>نختار بعناية أنقى المكونات الطبيعية والعضوية لضمان أفضل النتائج دون أي آثار جانبية ضارة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧪</div>
+                <h3>أبحاث متقدمة</h3>
+                <p>مختبراتنا مجهزة بأحدث التقنيات لتطوير تركيبات مبتكرة تحقق نتائج ملموسة وسريعة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>نتائج مضمونة</h3>
+                <p>نضمن لك رؤية تحسن واضح في بشرتك خلال 30 يوماً أو استرداد كامل المبلغ</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>صديقة للبيئة</h3>
+                <p>جميع منتجاتنا قابلة للتحلل الحيوي ومعبأة في عبوات قابلة لإعادة التدوير</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐰</div>
+                <h3>خالية من التجارب</h3>
+                <p>لا نجري أي تجارب على الحيوانات ونحرص على الحصول على شهادات الجودة العالمية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>جودة فاخرة</h3>
+                <p>نستخدم أجود المواد الخام ونتبع معايير صارمة في كل مرحلة من مراحل الإنتاج</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>مجموعة منتجاتنا المتميزة</h2>
+            <p>حلول متكاملة لجميع أنواع البشرة واحتياجاتها المختلفة</p>
+        </div>
+        <div class="products-container">
+            <div class="product-categories">
+                <button class="category-btn active" data-category="all">جميع المنتجات</button>
+                <button class="category-btn" data-category="cleansing">التنظيف</button>
+                <button class="category-btn" data-category="hydration">الترطيب</button>
+                <button class="category-btn" data-category="treatment">العلاج</button>
+                <button class="category-btn" data-category="antiaging">مضاد الشيخوخة</button>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-category="cleansing">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop" alt="غسول الوجه المنقي">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product1')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">التنظيف العميق</div>
+                        <h3 class="product-name">غسول الوجه المنقي</h3>
+                        <p class="product-description">تركيبة لطيفة تنظف البشرة بعمق وتزيل الشوائب دون أن تسبب الجفاف</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">للبشرة الدهنية</span>
+                            <span class="benefit-tag">خالي من الكبريتات</span>
+                            <span class="benefit-tag">pH متوازن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="hydration">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b38e39?w=400&h=400&fit=crop" alt="سيروم الهيالورونيك">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product2')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">الترطيب المكثف</div>
+                        <h3 class="product-name">سيروم الهيالورونيك</h3>
+                        <p class="product-description">يوفر ترطيباً عميقاً يدوم 72 ساعة مع حمض الهيالورونيك النقي</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">لجميع أنواع البشرة</span>
+                            <span class="benefit-tag">ترطيب مكثف</span>
+                            <span class="benefit-tag">امتصاص سريع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="treatment">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop" alt="كريم فيتامين C">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product3')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">العلاج المتقدم</div>
+                        <h3 class="product-name">كريم فيتامين C المضيء</h3>
+                        <p class="product-description">يحارب التصبغات ويوحد لون البشرة لإشراقة طبيعية مذهلة</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">مضاد للأكسدة</span>
+                            <span class="benefit-tag">يوحد اللون</span>
+                            <span class="benefit-tag">SPF 30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="antiaging">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=400&fit=crop" alt="كريم الريتينول الليلي">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product4')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">مضاد الشيخوخة</div>
+                        <h3 class="product-name">كريم الريتينول الليلي</h3>
+                        <p class="product-description">تركيبة متطورة تعمل أثناء النوم لتجديد الخلايا ومحاربة التجاعيد</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">ريتينول مغلف</span>
+                            <span class="benefit-tag">تجديد الخلايا</span>
+                            <span class="benefit-tag">للبشرة الناضجة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="cleansing">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556228841-a3c527ebefe5?w=400&h=400&fit=crop" alt="تونر التوازن">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product5')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">التنظيف والتوازن</div>
+                        <h3 class="product-name">تونر التوازن المثالي</h3>
+                        <p class="product-description">يعيد توازن البشرة ويقلص المسام للحصول على ملمس ناعم</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">خالي من الكحول</span>
+                            <span class="benefit-tag">يقلص المسام</span>
+                            <span class="benefit-tag">مهدئ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="hydration">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop" alt="ماسك الترطيب">
+                        <div class="product-overlay">
+                            <button class="view-details-btn" onclick="openModal('product6')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">العناية المكثفة</div>
+                        <h3 class="product-name">ماسك الترطيب الذهبي</h3>
+                        <p class="product-description">علاج أسبوعي فاخر يمنح بشرتك دفعة قوية من الترطيب والتغذية</p>
+                        <div class="product-benefits">
+                            <span class="benefit-tag">ذهب 24 قيراط</span>
+                            <span class="benefit-tag">كولاجين بحري</span>
+                            <span class="benefit-tag">نتائج فورية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <div class="about-image-main">
+                    <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=500&fit=crop" alt="مختبر لوميير">
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">سنة خبرة</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50k+</div>
+                        <div class="stat-label">عميل سعيد</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">رضا العملاء</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>قصتنا مع الجمال الطبيعي</h2>
+                <h3>نؤمن بأن الجمال الحقيقي يأتي من الداخل</h3>
+                <p>منذ تأسيسنا، كان هدفنا الأساسي هو تقديم منتجات عناية بالبشرة تجمع بين أفضل ما في الطبيعة والعلم. نعمل مع فريق من الخبراء والباحثين لتطوير تركيبات فريدة تلبي احتياجات كل نوع من أنواع البشرة.</p>
+                <p>نفخر بأن جميع منتجاتنا مصنوعة من مكونات طبيعية 100% ومختبرة طبياً لضمان الأمان والفعالية. كما نحرص على استخدام عبوات صديقة للبيئة وقابلة لإعادة التدوير.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✓</div>
+                        <span class="about-feature-text">مختبرة طبياً</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✓</div>
+                        <span class="about-feature-text">مكونات عضوية</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✓</div>
+                        <span class="about-feature-text">صديقة للبيئة</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✓</div>
+                        <span class="about-feature-text">نتائج مضمونة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <h2>ماذا يقول عملاؤنا</h2>
+                <p>آلاف العملاء السعداء يشاركون تجاربهم المذهلة</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">منتجات لوميير غيرت حياتي تماماً! بشرتي أصبحت أكثر نعومة وإشراقاً من أي وقت مضى. أنصح الجميع بتجربتها.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="سارة أحمد">
+                        </div>
+                        <div class="author-info">
+                            <h4>سارة أحمد</h4>
+                            <p>عميلة منذ 3 سنوات</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">أعاني من البشرة الحساسة وكنت قلقة من تجربة منتجات جديدة، لكن لوميير كانت الحل المثالي. لا تهيج ونتائج رائعة!</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="نور الدين">
+                        </div>
+                        <div class="author-info">
+                            <h4>نور الدين</h4>
+                            <p>متخصصة تجميل</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <p class="testimonial-text">النتائج تحدثت عن نفسها! التجاعيد اختفت والبقع الداكنة تلاشت. أشعر بثقة أكبر في مظهري الآن.</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop" alt="ليلى محمود">
+                        </div>
+                        <div class="author-info">
+                            <h4>ليلى محمود</h4>
+                            <p>رائدة أعمال</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>تواصل معنا</h2>
+            <p>نحن هنا للإجابة على جميع استفساراتك</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>معلومات الاتصال</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>العنوان</h4>
+                        <p>شارع الملك فهد، الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h4>الهاتف</h4>
+                        <p dir="ltr">+966 50 123 4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h4>البريد الإلكتروني</h4>
+                        <p>info@lumiere-beauty.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div class="contact-details">
+                        <h4>ساعات العمل</h4>
+                        <p>السبت - الخميس: 9 صباحاً - 9 مساءً</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" placeholder="أدخل اسمك">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" placeholder="+966 50 XXX XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>رسالتك</label>
+                        <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>لوميير</h4>
+                <p>رائدة في مجال العناية بالبشرة الطبيعية والفاخرة. نقدم منتجات مبتكرة تجمع بين العلم والطبيعة.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">t</a>
+                    <a href="#" class="social-link">i</a>
+                    <a href="#" class="social-link">y</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>خدمات العملاء</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>النشرة البريدية</h4>
+                <p>اشترك لتحصل على آخر العروض والمنتجات الجديدة</p>
+                <form style="margin-top: 1rem;">
+                    <input type="email" placeholder="بريدك الإلكتروني" style="width: 100%; padding: 0.8rem; border-radius: 25px; border: none; margin-bottom: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">اشترك الآن</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 لوميير. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img id="modalImage" src="" alt="">
+                <span class="close-modal" onclick="closeModal()">×</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Product category filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // Filter products
+                productCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Product Modal
+        const productData = {
+            product1: {
+                image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=400&fit=crop',
+                name: 'غسول الوجه المنقي',
+                category: 'التنظيف العميق',
+                description: 'غسول الوجه المنقي من لوميير هو الحل المثالي للحصول على بشرة نظيفة ومنتعشة. تركيبته اللطيفة والفعالة تزيل الشوائب والمكياج وخلايا الجلد الميتة دون أن تسبب الجفاف أو التهيج.',
+                features: [
+                    'ينظف البشرة بعمق دون إزالة الزيوت الطبيعية',
+                    'يزيل المكياج والشوائب بفعالية',
+                    'يحافظ على توازن pH الطبيعي للبشرة',
+                    'مناسب للاستخدام اليومي صباحاً ومساءً',
+                    'يترك البشرة منتعشة وناعمة'
+                ],
+                ingredients: ['ماء الورد', 'الألوة فيرا', 'حمض الساليسيليك', 'مستخلص الشاي الأخضر', 'فيتامين E']
+            },
+            product2: {
+                image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b38e39?w=800&h=400&fit=crop',
+                name: 'سيروم الهيالورونيك',
+                category: 'الترطيب المكثف',
+                description: 'سيروم الهيالورونيك المركز يوفر ترطيباً عميقاً وطويل الأمد للبشرة. يحتوي على جزيئات مختلفة الحجم من حمض الهيالورونيك لضمان اختراق جميع طبقات البشرة.',
+                features: [
+                    'يوفر ترطيباً يدوم حتى 72 ساعة',
+                    'يملأ الخطوط الدقيقة والتجاعيد',
+                    'يحسن مرونة البشرة',
+                    'خفيف وسريع الامتصاص',
+                    'مناسب لجميع أنواع البشرة'
+                ],
+                ingredients: ['حمض الهيالورونيك', 'الجلسرين النباتي', 'فيتامين B5', 'مستخلص الطحالب البحرية', 'النياسيناميد']
+            },
+            product3: {
+                image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&h=400&fit=crop',
+                name: 'كريم فيتامين C المضيء',
+                category: 'العلاج المتقدم',
+                description: 'كريم فيتامين C المضيء يعمل على توحيد لون البشرة وإزالة التصبغات والبقع الداكنة. غني بمضادات الأكسدة القوية التي تحمي البشرة من العوامل البيئية الضارة.',
+                features: [
+                    'يقلل من التصبغات والبقع الداكنة',
+                    'يحفز إنتاج الكولاجين',
+                    'يوفر حماية من أشعة الشمس SPF 30',
+                    'يمنح البشرة إشراقة طبيعية',
+                    'يحارب علامات الشيخوخة المبكرة'
+                ],
+                ingredients: ['فيتامين C المستقر', 'فيتامين E', 'حمض الفيروليك', 'مستخلص العرقسوس', 'زيت الجوجوبا']
+            },
+            product4: {
+                image: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=800&h=400&fit=crop',
+                name: 'كريم الريتينول الليلي',
+                category: 'مضاد الشيخوخة',
+                description: 'كريم الريتينول الليلي المتطور يعمل أثناء النوم على تجديد خلايا البشرة ومحاربة علامات الشيخوخة. تركيبة الريتينول المغلف تضمن فعالية عالية مع تقليل التهيج.',
+                features: [
+                    'يقلل من التجاعيد والخطوط الدقيقة',
+                    'يحفز تجديد الخلايا',
+                    'يحسن ملمس البشرة',
+                    'يقلل من حجم المسام',
+                    'تركيبة لطيفة مناسبة للبشرة الحساسة'
+                ],
+                ingredients: ['ريتينول مغلف', 'السكوالان', 'الببتيدات', 'السيراميد', 'زيت الأرغان']
+            },
+            product5: {
+                image: 'https://images.unsplash.com/photo-1556228841-a3c527ebefe5?w=800&h=400&fit=crop',
+                name: 'تونر التوازن المثالي',
+                category: 'التنظيف والتوازن',
+                description: 'تونر التوازن المثالي يعيد توازن البشرة بعد التنظيف ويحضرها لامتصاص المنتجات التالية. خالٍ من الكحول ومناسب للبشرة الحساسة.',
+                features: [
+                    'يعيد توازن pH البشرة',
+                    'يقلص المسام الواسعة',
+                    'يهدئ البشرة المتهيجة',
+                    'يزيل بقايا المكياج والشوائب',
+                    'يحضر البشرة للعناية التالية'
+                ],
+                ingredients: ['ماء الهاماميليس', 'مستخلص الخيار', 'البانثينول', 'حمض اللاكتيك', 'مستخلص البابونج']
+            },
+            product6: {
+                image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800&h=400&fit=crop',
+                name: 'ماسك الترطيب الذهبي',
+                category: 'العناية المكثفة',
+                description: 'ماسك الترطيب الذهبي الفاخر يوفر علاجاً مكثفاً للبشرة. غني بالذهب عيار 24 قيراط والكولاجين البحري لنتائج فورية ومذهلة.',
+                features: [
+                    'يوفر ترطيباً عميقاً ومكثفاً',
+                    'يشد البشرة ويحسن مرونتها',
+                    'يمنح إشراقة فورية',
+                    'يقلل من علامات الإرهاق',
+                    'مناسب لجميع المناسبات الخاصة'
+                ],
+                ingredients: ['ذهب 24 قيراط', 'كولاجين بحري', 'حمض الهيالورونيك', 'فيتامين A', 'زبدة الشيا']
+            }
+        };
+
+        function openModal(productId) {
+            const modal = document.getElementById('productModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalBody = document.getElementById('modalBody');
+            const product = productData[productId];
+            
+            modalImage.src = product.image;
+            modalImage.alt = product.name;
+            
+            modalBody.innerHTML = `
+                <h2>${product.name}</h2>
+                <div class="modal-category">${product.category}</div>
+                <p class="modal-description">${product.description}</p>
+                <div class="modal-features">
+                    <h3>المميزات الرئيسية</h3>
+                    <ul>
+                        ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="ingredients">
+                    <h3>المكونات الفعالة</h3>
+                    <div class="ingredients-list">
+                        ${product.ingredients.map(ingredient => `<span class="ingredient-tag">${ingredient}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards and product cards
+        document.querySelectorAll('.feature-card, .product-card, .testimonial-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('شكراً لتواصلك معنا! سنرد عليك في أقرب وقت ممكن.');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
